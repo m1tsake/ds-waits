@@ -27,6 +27,21 @@ dsh plugin --profile web add ./ds-waits-0.1.0-lite.tgz
 dsh plugin --profile web add ./ds-waits-0.1.0-paws-win-x64.tgz
 ```
 
+### 通过「发现」安装
+
+仓库根目录的 [index.json](index.json) 是 DSH 插件索引，当前列出的是轻量版的 Git 安装源，不含小爪爪版。
+
+1. 开启实验性插件 **自定义插件索引**。
+2. 到 **插件 → 发现 → 添加索引源**，填入：
+
+   ```text
+   https://raw.githubusercontent.com/m1tsake/ds-waits/main/index.json
+   ```
+
+3. 在「发现」里找到 **DS Waits**，确认来源后安装。
+
+也可以把 Git 仓库本身作为索引源：`git+https://github.com/m1tsake/ds-waits.git`。
+
 运行 `dsh web`，进入「插件 → 已安装插件 → ds-waits」，点击详情里的 **ds-waits** 配置行。也可以通过底部的插件列表进入。配置只对所安装的 profile 生效，Web 与桌面客户端各自独立。
 
 切换版本时先执行 `dsh plugin --profile web remove ds-waits`，再安装另一个包。卸载也用这条命令。独立密钥由 dsh 单独保存，如不再使用，请在卸载前移除。

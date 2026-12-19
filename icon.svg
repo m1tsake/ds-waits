@@ -1,0 +1,12 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>DS Waits</title>
+  <defs>
+    <linearGradient id="ds-waits-bubble" x1="8" y1="7" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C8CF5"/>
+      <stop offset="1" stop-color="#4A62D9"/>
+    </linearGradient>
+  </defs>
+  <path d="M10.5 6.5H25.5A5.5 5.5 0 0 1 31 12V22A5.5 5.5 0 0 1 25.5 27.5H14.5L9 32V27.5H10.5A5.5 5.5 0 0 1 5 22V12A5.5 5.5 0 0 1 10.5 6.5Z" fill="url(#ds-waits-bubble)"/>
+  <rect x="12.7" y="12" width="3.4" height="10" rx="1.7" fill="#F7FAFF"/>
+  <rect x="19.9" y="12" width="3.4" height="10" rx="1.7" fill="#F7FAFF"/>
+</svg>
