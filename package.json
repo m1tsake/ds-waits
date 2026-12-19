@@ -1,0 +1,42 @@
+{
+  "name": "ds-waits",
+  "version": "0.1.0",
+  "description": "Wait for follow-up text before DeepSeek Harness starts a turn.",
+  "type": "module",
+  "main": "./host.mjs",
+  "exports": {
+    ".": "./host.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "host.mjs",
+    "client.js",
+    "paws"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/dsh.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m1tsake/ds-waits.git"
+  },
+  "license": "GPL-3.0-only"
+}

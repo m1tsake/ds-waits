@@ -1,0 +1,7 @@
+- id: agent-default-model
+  config:
+    provider: waitup-local
+    model: echo
+- insert:
+    - id: waitup-test
+      name: ./smoke.mjs
