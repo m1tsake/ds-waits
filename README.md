@@ -4,14 +4,18 @@
 
 比如，先发「第一项是 67，我还没说完」，接着发「第二项是 24，帮我算总和」。插件会在模型开始回答前留出补发时间，让它一次看到两条消息。每条原文和消息 ID 都会保留。
 
+等待时会显示累计秒数。想提前结束等待，点「立即回答」即可，无需再发一条消息。
+
+![等待中显示累计秒数和立即回答按钮](assets/waiting.png)
+
 ## 选一个版本
 
 [下载最新 Release](https://github.com/m1tsake/ds-waits/releases/latest)。两个包是同一个插件，选一个安装即可。
 
 | 安装包 | 默认由谁判断 | 适合谁 |
 | --- | --- | --- |
-| [轻量版](https://github.com/m1tsake/ds-waits/releases/download/v0.1.0/ds-waits-0.1.0-lite.tgz) | dsh 的 DeepSeek Flash 旁路请求 | 已经在 dsh 里使用 DeepSeek，希望少装东西 |
-| [小爪爪版 · Windows x64](https://github.com/m1tsake/ds-waits/releases/download/v0.1.0/ds-waits-0.1.0-paws-win-x64.tgz) | 本机 [PAWS v0.4](https://github.com/m1tsake/paws) | 想在本地判断，不想为判断额外调用云端模型 |
+| [轻量版](https://github.com/m1tsake/ds-waits/releases/download/v0.1.1/ds-waits-0.1.1-lite.tgz) | dsh 的 DeepSeek Flash 旁路请求 | 已经在 dsh 里使用 DeepSeek，希望少装东西 |
+| [小爪爪版 · Windows x64](https://github.com/m1tsake/ds-waits/releases/download/v0.1.1/ds-waits-0.1.1-paws-win-x64.tgz) | 本机 [PAWS v0.4](https://github.com/m1tsake/paws) | 想在本地判断，不想为判断额外调用云端模型 |
 
 小爪爪版包含 CPU 模型、Python 3.12 和推理依赖，安装后无需自行配置 Python。两个版本都由 dsh 的主模型生成最终回答。将判断放在本机并不会让主对话离线。
 
@@ -21,10 +25,10 @@
 
 ```powershell
 # 轻量版
-dsh plugin --profile web add ./ds-waits-0.1.0-lite.tgz
+dsh plugin --profile web add ./ds-waits-0.1.1-lite.tgz
 
 # 小爪爪版
-dsh plugin --profile web add ./ds-waits-0.1.0-paws-win-x64.tgz
+dsh plugin --profile web add ./ds-waits-0.1.1-paws-win-x64.tgz
 ```
 
 ### 通过「发现」安装
@@ -56,7 +60,7 @@ dsh plugin --profile web add ./ds-waits-0.1.0-paws-win-x64.tgz
 
 - 两个时间都能单独修改。每次补发会重新计时。达到上限后开始主对话，模型生成时间另算。
 - 打开「遇到问号」后，末尾是「？」或「?」的消息在静默时间结束后直接放行。
-- 需要明确控制时，单独发送「先别回」，补充完再单独发送「可以了」。两个口令均可自定义。也可以说「等我说好了你再回答」。明确等待期间不发判断请求，不受普通等待上限限制。点「停止生成」可中断。
+- 需要明确控制时，单独发送「先别回」，补充完再单独发送「可以了」。两个口令均可自定义。也可以说「等我说好了你再回答」。明确等待期间不发判断请求，不受普通等待上限限制。「等待中 · 5 秒」显示本轮累计等待时间，补发会重新计算放行时机，显示的秒数继续累加。点「立即回答」直接放行这一轮已发送的文字，不发送输入框中的草稿；点「停止生成」可中断。
 - 点击「保存偏好」从下一轮生效。「恢复默认」后再保存才会写入。关闭「合并连续发送的文字」可临时停用插件。
 
 ## 判断方式与数据

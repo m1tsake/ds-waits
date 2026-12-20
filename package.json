@@ -1,6 +1,6 @@
 {
   "name": "ds-waits",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Wait for follow-up text before DeepSeek Harness starts a turn.",
   "type": "module",
   "main": "./host.mjs",
@@ -12,6 +12,8 @@
   },
   "files": [
     "index.mjs",
+    "assets/waiting.png",
+    "icon.svg",
     "lib",
     "cordis.patch.yml",
     "README.md",

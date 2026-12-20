@@ -28,7 +28,26 @@ export function apply(ctx, refs) {
     const cloud = mode === 'dsh' || mode === 'key';
     return createGate({
       ...config, paws: mode === 'local', maxWaitMs: Math.max(config.quietMs, config.maxWaitMs),
-    }, { review: cloud ? (texts, signal) => review(ctx, payload, mode, texts, signal) : null })(payload, next);
+    }, {
+      onWait: proceed => registerImmediate(payload.agent, proceed),
+      review: cloud ? (texts, signal) => review(ctx, payload, mode, texts, signal) : null })(payload, next);
   });
   console.error('[WAITUP] agent/pre-step ready');
+}
+
+// Register the action only for this agent and only during the gate. The
+// descriptor doubles as a session-scoped presence signal for reconnects.
+function registerImmediate(agent, proceed) {
+  const commands = agent.ctx?.get('commands');
+  if (!commands) return;
+  const token = Date.now() + '.' + crypto.randomUUID();
+  return commands.register({
+    name: 'ds-waits-now', definitionId: 'ds-waits:' + token,
+    description: '立即回答已发送的消息', recordInput: false,
+    handler({agent: target, rawInput}) {
+      if (target !== agent || (rawInput.trim() && rawInput.trim() !== token) || !proceed())
+        return {kind:'error',text:'本次等待已结束'};
+      return {kind:'success'};
+    },
+  });
 }

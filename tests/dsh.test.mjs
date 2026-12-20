@@ -17,6 +17,7 @@ function fixture(text, action = 'speak', config = {}, review) {
   const payload = { agent: { inbox }, turn: 4, step: 1, signal: abort.signal, messages: [user(text)] };
   const state = { at: 0, calls: 0, stopped: 0, abort, inbox, payload };
   state.run = (tick = () => {}) => createGate({ quietMs: 150, maxWaitMs: 450, ...config }, { review,
+    onWait(proceed) { state.proceed = proceed; return () => { state.removed = true; }; },
     log() {},
     now: () => state.at,
     pause: async ms => {
@@ -170,4 +171,36 @@ test('dsh review uses a dedicated stream, no history or tool definitions',async(
   }})}};
   const p={agent:{session:{id:'example'}},modelSelection:{provider:'deepseek-account'}};
   assert.equal(await review(ctx,p,'dsh',['a','b'],new AbortController().signal),'speak');
+});
+
+test('immediate answer drains the inbox once without adding release text', async () => {
+  const f = fixture('先别回');
+  await f.run(() => {
+    f.inbox.nextStep.push(user('1+2？'));
+    assert.equal(f.proceed(), true);
+    assert.equal(f.proceed(), false);
+  });
+  assert.deepEqual(f.payload.messages, [user('先别回'), user('1+2？')]);
+  assert.deepEqual([f.at, f.calls, f.removed], [75, 1, true]);
+});
+
+test('immediate answer cancels pending review and preserves the original turn', async () => {
+  let signal;
+  const f = fixture('hello', 'wait', {paws:false}, (_, s) => {
+    signal = s;
+    return new Promise(()=>{});
+  });
+  await f.run(t => { if (t===225) f.proceed(); });
+  assert.ok(signal.aborted);
+  assert.deepEqual([f.at, f.calls, f.removed], [225, 1, true]);
+});
+
+test('an expired action cannot advance another turn and stop still wins', async () => {
+  const f = fixture('hello', 'hold');
+  await f.run();
+  assert.equal(f.proceed(), false);
+  const g = fixture('先别回');
+  await assert.rejects(g.run(()=>{ g.proceed(); g.abort.abort(); }), {name:'AbortError'});
+  assert.equal(g.removed, true);
+  assert.equal(g.calls, 0);
 });

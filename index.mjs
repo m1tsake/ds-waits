@@ -9,7 +9,7 @@ function plain(message) {
 
 export function createGate({ quietMs = 700, maxWaitMs = 8000, paws = true, quickQuestions = false,
   commands = true, holdText = "先别回", releaseText = "可以了" } = {},
-  { review, observer = createPawsObserver, log = console.error, now = () => performance.now(), pause = sleep } = {}) {
+  { review, onWait, observer = createPawsObserver, log = console.error, now = () => performance.now(), pause = sleep } = {}) {
   if (!Number.isInteger(quietMs) || quietMs < 0 || !Number.isInteger(maxWaitMs) || maxWaitMs < quietMs)
     throw new Error('WAITUP requires 0 <= quietMs <= maxWaitMs (integer milliseconds)');
 
@@ -20,6 +20,7 @@ export function createGate({ quietMs = 700, maxWaitMs = 8000, paws = true, quick
 
     let release = null, quick = false, count = 0, last, sample, worker;
     let request, verdict, custom = false;
+    let force = false, closed = false, unregister;
     const texts = [];
     function accept(message) {
       request?.abort();
@@ -54,6 +55,12 @@ export function createGate({ quietMs = 700, maxWaitMs = 8000, paws = true, quick
     try {
       signal.throwIfAborted();
       messages.forEach(accept);
+      unregister = onWait?.(() => {
+        if (closed || signal.aborted || force) return false;
+        force = true;
+        request?.abort();
+        return true;
+      });
       for (;;) {
         signal.throwIfAborted();
         // DSH claims all steering messages before one queued prompt. Never
@@ -64,6 +71,11 @@ export function createGate({ quietMs = 700, maxWaitMs = 8000, paws = true, quick
           messages.push(...extra);
           extra.forEach(accept);
           continue;
+        }
+        // Drain already submitted text first. No synthetic release prompt.
+        if (force) {
+          log(`[WAITUP] immediate admitted=${count}`);
+          break;
         }
         if (pending.length && release) {
           throw new Error('WAITUP 等待口令期间收到非文本输入，请停止后重新提交。');
@@ -93,8 +105,10 @@ export function createGate({ quietMs = 700, maxWaitMs = 8000, paws = true, quick
         await pause(75, undefined, { signal });
       }
     } finally {
+      closed = true;
       request?.abort();
       worker?.stop();
+      unregister?.();
       if (signal.aborted) log('[WAITUP] cancelled');
     }
     return next();
