@@ -34,6 +34,9 @@
   "scripts": {
     "test": "node --test tests/dsh.test.mjs"
   },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/m1tsake/ds-waits.git"
