@@ -32,7 +32,10 @@
           "source": {
             "type": "git",
             "url": "https://github.com/m1tsake/ds-waits",
-            "commit": "ddad2dd0630c6c73c67808e4365bb3973868c236"
+            "commit": "c73c1dfe997cd7b044851447c892927ff2b31728"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
           }
         }
       ]
