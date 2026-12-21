@@ -84,4 +84,4 @@ dsh plugin --profile web add ./ds-waits-0.1.1-paws-win-x64.tgz
 - `node scripts/pack.mjs` 输出轻量版。另传一个已备好的 PAWS 运行目录作为参数，可同时打包 Windows 版。需要系统提供 tar。运行目录包含 `ort4.py`、`tokenizer.json`、`paws-v0.4-mixed-onnx/`、`python/`、`runtime/` 及第三方许可，详见完整版中的 `paws/THIRD-PARTY.md`。
 - 自备 PAWS 时，可将 `WAITUP_PAWS_DIR` 设为包含 `ort4.py` 的可信绝对目录，并用 `WAITUP_PAWS_PYTHON` 指定解释器。重启 dsh 后生效。
 
-插件代码使用 [GPL-3.0-only](LICENSE)。PAWS、基础模型及运行库的许可与声明随小爪爪版提供。本项目为第三方插件。
+插件代码使用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。PAWS、基础模型及运行库的许可与声明随小爪爪版提供。本项目为第三方插件。
